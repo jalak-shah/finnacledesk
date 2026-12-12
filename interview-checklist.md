@@ -37,13 +37,19 @@ For each question, write two or three sentences in your own words, with one real
 
 1. Module 1: So the message is sent to the server by the chat page. Server sends it to handle() function, and handle() function calls call_gemini() function that queries Gemini. In the end only one file talks with Gemini
 
-2.
+2. Module 2: Gemini answers from the rules it finds in the handbook only and it always sites the rule, it does not make up rules if there is any rule mentioned that is not there in the handbook it will simply say not found 
+
 3.
 4. Module 1: Three tries are made, with increasing gap between each attempt. If all three attempts fail, then it displays a polite message to "try again" without the system crashing
 
 5. Module 1: The only information sent to Gemini is the message and instructions. Nothing else is sent, names, IDs or previous history is all made up so its all safe
 
-6.
+6. Module 2: Each rule is converted into a vector and the search finds the five rules that are most similar to the question and those ids are stored in a set for the code to check 
+
 7. Module 1: When I asked the chatbot "What is finnacleDesk?" the stats showed that it took 1 AI call to Gemini, consumed 82 tokens and required 1.6s, if gemini fails then the retry takes 3s longer 
 
+7. Module 2: Module 2 uses more tokens than module 1 because the handbook rules are also sent
+
 8. Module 1: I built only call_gemini(), everything else was given. I gave Kiro commands at each step and approved whatever files it had to change and answered whatever questions it had. All steps are recorded in audit.md
+
+8. Module 2: I built the code that turns the handbook into rules and then searches for the 5 closest rules and puts them in a set
