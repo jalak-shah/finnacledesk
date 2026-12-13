@@ -47,6 +47,8 @@ For each question, write two or three sentences in your own words, with one real
 
 3. Module 3b: The guard checks if the message has any employee ID, if it finds someone else's ID it refuses with a message. This happens before any AI call is made. The agent also has a limit of 4 AI calls so it does not loop endlessly 
 
+3. Module 4: AI does not decide whether a claim is approved or rejected, a function in the claim rules file checks 3 rules, the meal limit, the claim must be within 30 days and must not be a duplicate. Claim is approved only if it passes all 3 checks.
+
 4. Module 1: Three tries are made, with increasing gap between each attempt. If all three attempts fail, then it displays a polite message to "try again" without the system crashing
 
 5. Module 1: The only information sent to Gemini is the message and instructions. Nothing else is sent, names, IDs or previous history is all made up so its all safe
@@ -57,6 +59,8 @@ For each question, write two or three sentences in your own words, with one real
 
 6. Module 3b: The agent works in steps, it first checks the message and then decides whether to use a tool or to stop, it can make maximum of 4 AI calls. The guard uses a pattern to find the employee IDs and runs before the AI call is made
 
+6. Module 4: The limits are stored in a csv, which means we can change any limit without changing the code, for checking duplicates we create a set of previous vendor and dates and check there
+
 7. Module 1: When I asked the chatbot "What is finnacleDesk?" the stats showed that it took 1 AI call to Gemini, consumed 82 tokens and required 1.6s, if gemini fails then the retry takes 3s longer 
 
 7. Module 2: Module 2 uses more tokens than module 1 because the handbook rules are also sent
@@ -65,6 +69,8 @@ For each question, write two or three sentences in your own words, with one real
 
 7. Module 3b: A question about claims takes 2 AI calls instead of 1, the first call decides which tool to use and the next call prepares the answer. The tokens from both these AI calls are added so it costs more than the earlier modules 
 
+7. Module 4: Deciding a claim does not cost anything because that function does not call gemini or use any AI tokens 
+
 8. Module 1: I built only call_gemini(), everything else was given. I gave Kiro commands at each step and approved whatever files it had to change and answered whatever questions it had. All steps are recorded in audit.md
 
 8. Module 2: I built the code that turns the handbook into rules and then searches for the 5 closest rules and puts them in a set
@@ -72,3 +78,5 @@ For each question, write two or three sentences in your own words, with one real
 8. Module 3a: I built the tool that reads the expense claim csv and checks who is asking from metadata and shows only their expense claim and returns an error if the employee's ID is missing in the database 
 
 8. Module 3b: I built the guard file that stops messages that have other employee's ID to be processed and the agent file that contains the lang graph agent 
+
+8. Module 4: I built a decide claim function in the claim rules python file, it checks 3 rules and decides whether a claim is accepted, rejected or sent to the manager 

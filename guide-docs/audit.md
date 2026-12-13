@@ -118,3 +118,7 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Done:** Updating guide-docs files and preparing commit
 **Decision:** Staging files and checking for keys
 
+## Finish, 2026-12-13T09:55:47Z
+**Done:** Committed Module 4 (commit 59218a5): claim_rules.py and guide-docs
+**Decision:** Module 4 complete
+
