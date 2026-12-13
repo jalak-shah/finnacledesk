@@ -1,7 +1,7 @@
 # Guide State — Module 3a
 
 ## Current stage
-**Finish** (key check and commit in progress)
+**Complete** ✓
 
 ## Stages completed
 - Start ✓
