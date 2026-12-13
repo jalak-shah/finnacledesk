@@ -37,12 +37,17 @@ For each question, write two or three sentences in your own words, with one real
 
 1. Module 1: So the message is sent to the server by the chat page. Server sends it to handle() function, and handle() function calls call_gemini() function that queries Gemini. In the end only one file talks with Gemini
 
+1. Module 3a: We added a MCP program in this module that basically offers the ai 2 tools, searching the handbook and a tool that reads the expense claims csv, the ai interacts with these tools through MCP
+
 2. Module 2: Gemini answers from the rules it finds in the handbook only and it always sites the rule, it does not make up rules if there is any rule mentioned that is not there in the handbook it will simply say not found 
 
-3.
+3. Module 3a: The AI is not allowed to look at another employee's claims, the tool takes no input at all and it passes the employee's details (the one who's asking) as a hidden field in metadata that the model never sees
+
 4. Module 1: Three tries are made, with increasing gap between each attempt. If all three attempts fail, then it displays a polite message to "try again" without the system crashing
 
 5. Module 1: The only information sent to Gemini is the message and instructions. Nothing else is sent, names, IDs or previous history is all made up so its all safe
+
+5. Module 3a: The model only sees the claim of the person who is asking and not anyone else's, the employee details of the person asking is sent in a hidden field in the metadata 
 
 6. Module 2: Each rule is converted into a vector and the search finds the five rules that are most similar to the question and those ids are stored in a set for the code to check 
 
@@ -50,6 +55,10 @@ For each question, write two or three sentences in your own words, with one real
 
 7. Module 2: Module 2 uses more tokens than module 1 because the handbook rules are also sent
 
+7. Module 3a: The claim tool does not cost anything as it just reads a csv file and does not call gemeni so it uses no tokens, the moduke 1 and 2 cost still remains 
+
 8. Module 1: I built only call_gemini(), everything else was given. I gave Kiro commands at each step and approved whatever files it had to change and answered whatever questions it had. All steps are recorded in audit.md
 
 8. Module 2: I built the code that turns the handbook into rules and then searches for the 5 closest rules and puts them in a set
+
+8. Module 3a: I built the tool that reads the expense claim csv and checks who is asking from metadata and shows only their expense claim and returns an error if the employee's ID is missing in the database 
