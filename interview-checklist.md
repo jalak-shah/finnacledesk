@@ -49,6 +49,8 @@ For each question, write two or three sentences in your own words, with one real
 
 3. Module 4: AI does not decide whether a claim is approved or rejected, a function in the claim rules file checks 3 rules, the meal limit, the claim must be within 30 days and must not be a duplicate. Claim is approved only if it passes all 3 checks.
 
+3. Module 5: Only the manager can approve or reject a claim using the link that they get, the link has a secure token which is created using secret key, that cannot be changed. If someone changes the link or it gets expired, it will not work 
+
 4. Module 1: Three tries are made, with increasing gap between each attempt. If all three attempts fail, then it displays a polite message to "try again" without the system crashing
 
 5. Module 1: The only information sent to Gemini is the message and instructions. Nothing else is sent, names, IDs or previous history is all made up so its all safe
@@ -60,6 +62,8 @@ For each question, write two or three sentences in your own words, with one real
 6. Module 3b: The agent works in steps, it first checks the message and then decides whether to use a tool or to stop, it can make maximum of 4 AI calls. The guard uses a pattern to find the employee IDs and runs before the AI call is made
 
 6. Module 4: The limits are stored in a csv, which means we can change any limit without changing the code, for checking duplicates we create a set of previous vendor and dates and check there
+
+6. Module 5: So a claim first waits for the manager and then moves to approved or rejected, this chain of steps cannot be altered and the system updates the database only if the claim is still waiting so if the manager clicks more than once only the first click is accepted 
 
 7. Module 1: When I asked the chatbot "What is finnacleDesk?" the stats showed that it took 1 AI call to Gemini, consumed 82 tokens and required 1.6s, if gemini fails then the retry takes 3s longer 
 
@@ -80,3 +84,5 @@ For each question, write two or three sentences in your own words, with one real
 8. Module 3b: I built the guard file that stops messages that have other employee's ID to be processed and the agent file that contains the lang graph agent 
 
 8. Module 4: I built a decide claim function in the claim rules python file, it checks 3 rules and decides whether a claim is accepted, rejected or sent to the manager 
+
+8. Module 5: I built 4 functions in the links file, the sign and token function creates secure links, the check function checks whether a link is valid or if its expired and the record function makes sure only the first click is saved 
