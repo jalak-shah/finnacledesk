@@ -37,52 +37,60 @@ For each question, write two or three sentences in your own words, with one real
 
 1. Module 1: So the message is sent to the server by the chat page. Server sends it to handle() function, and handle() function calls call_gemini() function that queries Gemini. In the end only one file talks with Gemini
 
-1. Module 3a: We added a MCP program in this module that basically offers the ai 2 tools, searching the handbook and a tool that reads the expense claims csv, the ai interacts with these tools through MCP
+Module 3a: We added a MCP program in this module that basically offers the ai 2 tools, searching the handbook and a tool that reads the expense claims csv, the ai interacts with these tools through MCP
 
-1. Module 3b: In this step we added 2 steps before the tools, a function in guard file checks the message, if it passes the agent in the agent file runs. The agent decides whether to use a tool or stop (if guard rails are passed)
+Module 3b: In this step we added 2 steps before the tools, a function in guard file checks the message, if it passes the agent in the agent file runs. The agent decides whether to use a tool or stop (if guard rails are passed)
+
+Module 6: In this module we added automatic checks to the project, everytime I push code to github, it runs all the tests and evals. It uses answers saved on my laptop and does not call gemini, so the checks cost nothing and give the same results every time 
 
 2. Module 2: Gemini answers from the rules it finds in the handbook only and it always sites the rule, it does not make up rules if there is any rule mentioned that is not there in the handbook it will simply say not found 
 
+Module 6: The AI is not called in this module as the evals check whether the project gives the expected answers from the answers stored on my laptop and a .yaml file that stores the 14 test cases. If any test fails, then the github push also fails 
+
 3. Module 3a: The AI is not allowed to look at another employee's claims, the tool takes no input at all and it passes the employee's details (the one who's asking) as a hidden field in metadata that the model never sees
 
-3. Module 3b: The guard checks if the message has any employee ID, if it finds someone else's ID it refuses with a message. This happens before any AI call is made. The agent also has a limit of 4 AI calls so it does not loop endlessly 
+Module 3b: The guard checks if the message has any employee ID, if it finds someone else's ID it refuses with a message. This happens before any AI call is made. The agent also has a limit of 4 AI calls so it does not loop endlessly 
 
-3. Module 4: AI does not decide whether a claim is approved or rejected, a function in the claim rules file checks 3 rules, the meal limit, the claim must be within 30 days and must not be a duplicate. Claim is approved only if it passes all 3 checks.
+Module 4: AI does not decide whether a claim is approved or rejected, a function in the claim rules file checks 3 rules, the meal limit, the claim must be within 30 days and must not be a duplicate. Claim is approved only if it passes all 3 checks.
 
-3. Module 5: Only the manager can approve or reject a claim using the link that they get, the link has a secure token which is created using secret key, that cannot be changed. If someone changes the link or it gets expired, it will not work 
+Module 5: Only the manager can approve or reject a claim using the link that they get, the link has a secure token which is created using secret key, that cannot be changed. If someone changes the link or it gets expired, it will not work 
 
 4. Module 1: Three tries are made, with increasing gap between each attempt. If all three attempts fail, then it displays a polite message to "try again" without the system crashing
 
 5. Module 1: The only information sent to Gemini is the message and instructions. Nothing else is sent, names, IDs or previous history is all made up so its all safe
 
-5. Module 3a: The model only sees the claim of the person who is asking and not anyone else's, the employee details of the person asking is sent in a hidden field in the metadata 
+Module 3a: The model only sees the claim of the person who is asking and not anyone else's, the employee details of the person asking is sent in a hidden field in the metadata 
 
 6. Module 2: Each rule is converted into a vector and the search finds the five rules that are most similar to the question and those ids are stored in a set for the code to check 
 
-6. Module 3b: The agent works in steps, it first checks the message and then decides whether to use a tool or to stop, it can make maximum of 4 AI calls. The guard uses a pattern to find the employee IDs and runs before the AI call is made
+Module 3b: The agent works in steps, it first checks the message and then decides whether to use a tool or to stop, it can make maximum of 4 AI calls. The guard uses a pattern to find the employee IDs and runs before the AI call is made
 
-6. Module 4: The limits are stored in a csv, which means we can change any limit without changing the code, for checking duplicates we create a set of previous vendor and dates and check there
+Module 4: The limits are stored in a csv, which means we can change any limit without changing the code, for checking duplicates we create a set of previous vendor and dates and check there
 
-6. Module 5: So a claim first waits for the manager and then moves to approved or rejected, this chain of steps cannot be altered and the system updates the database only if the claim is still waiting so if the manager clicks more than once only the first click is accepted 
+Module 5: So a claim first waits for the manager and then moves to approved or rejected, this chain of steps cannot be altered and the system updates the database only if the claim is still waiting so if the manager clicks more than once only the first click is accepted 
 
 7. Module 1: When I asked the chatbot "What is finnacleDesk?" the stats showed that it took 1 AI call to Gemini, consumed 82 tokens and required 1.6s, if gemini fails then the retry takes 3s longer 
 
-7. Module 2: Module 2 uses more tokens than module 1 because the handbook rules are also sent
+Module 2: Module 2 uses more tokens than module 1 because the handbook rules are also sent
 
-7. Module 3a: The claim tool does not cost anything as it just reads a csv file and does not call gemeni so it uses no tokens, the moduke 1 and 2 cost still remains 
+Module 3a: The claim tool does not cost anything as it just reads a csv file and does not call gemeni so it uses no tokens, the moduke 1 and 2 cost still remains 
 
-7. Module 3b: A question about claims takes 2 AI calls instead of 1, the first call decides which tool to use and the next call prepares the answer. The tokens from both these AI calls are added so it costs more than the earlier modules 
+Module 3b: A question about claims takes 2 AI calls instead of 1, the first call decides which tool to use and the next call prepares the answer. The tokens from both these AI calls are added so it costs more than the earlier modules 
 
-7. Module 4: Deciding a claim does not cost anything because that function does not call gemini or use any AI tokens 
+Module 4: Deciding a claim does not cost anything because that function does not call gemini or use any AI tokens 
+
+Module 6: Running evals cost nothing as it uses the answers saved on my laptop and does not call gemini, the eval report shows input and output tokens and performance time, also the hallucination rate 
 
 8. Module 1: I built only call_gemini(), everything else was given. I gave Kiro commands at each step and approved whatever files it had to change and answered whatever questions it had. All steps are recorded in audit.md
 
-8. Module 2: I built the code that turns the handbook into rules and then searches for the 5 closest rules and puts them in a set
+Module 2: I built the code that turns the handbook into rules and then searches for the 5 closest rules and puts them in a set
 
-8. Module 3a: I built the tool that reads the expense claim csv and checks who is asking from metadata and shows only their expense claim and returns an error if the employee's ID is missing in the database 
+Module 3a: I built the tool that reads the expense claim csv and checks who is asking from metadata and shows only their expense claim and returns an error if the employee's ID is missing in the database 
 
-8. Module 3b: I built the guard file that stops messages that have other employee's ID to be processed and the agent file that contains the lang graph agent 
+Module 3b: I built the guard file that stops messages that have other employee's ID to be processed and the agent file that contains the lang graph agent 
 
-8. Module 4: I built a decide claim function in the claim rules python file, it checks 3 rules and decides whether a claim is accepted, rejected or sent to the manager 
+Module 4: I built a decide claim function in the claim rules python file, it checks 3 rules and decides whether a claim is accepted, rejected or sent to the manager 
 
-8. Module 5: I built 4 functions in the links file, the sign and token function creates secure links, the check function checks whether a link is valid or if its expired and the record function makes sure only the first click is saved 
+Module 5: I built 4 functions in the links file, the sign and token function creates secure links, the check function checks whether a link is valid or if its expired and the record function makes sure only the first click is saved 
+
+Module 6: I only changed the .yaml file and added two receipt test cases, the eval runner and github actions workflow was already provided 
